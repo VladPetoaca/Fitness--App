@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Fitness_App.Views.MealsPage"
+             Title="Meals">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Meals Tracker" FontSize="28" FontAttributes="Bold" />
+        
+        <Button Text="Add New Meal" Clicked="OnAddMealClicked" />
+        
+        <CollectionView>
+            <CollectionView.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Breakfast: 500 cal</x:String>
+                    <x:String>Lunch: 700 cal</x:String>
+                </x:Array>
+            </CollectionView.ItemsSource>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0,5" BorderColor="LightGray">
+                        <Label Text="{Binding .}" FontSize="16" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
